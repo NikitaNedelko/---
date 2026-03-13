@@ -1,20 +1,25 @@
 import math
 
 
+# Значения диапазона [0.1; 0.6], по которым нужно вычислять функцию.
 RANGE_VALUES = [step / 10 for step in range(1, 7)]
 EXPECTED_CHECK_VALUE = 0.54220
 
 
 def calculate_f(x: float) -> float:
+    # Для логарифма допустимы только положительные значения x.
     if x <= 0:
         raise ValueError("x must be greater than 0")
 
+    # Формула варианта 15:
+    # F(x) = |x * ln(x) - 4/7| * sqrt(x) / (e^(4x - 1.1))^(1/5)
     numerator = abs(x * math.log(x) - 4 / 7) * math.sqrt(x)
     denominator = math.exp(4 * x - 1.1) ** (1 / 5)
     return numerator / denominator
 
 
 def with_for() -> float:
+    # Сохраняем значения F(x) в список, затем суммируем их.
     values = []
 
     for x in RANGE_VALUES:
@@ -24,6 +29,7 @@ def with_for() -> float:
 
 
 def with_while() -> float:
+    # Повторяем ту же задачу, но через цикл while.
     values = []
     index = 0
 
@@ -35,6 +41,7 @@ def with_while() -> float:
 
 
 class Product:
+    # Класс описывает товар: название, цену и количество на складе.
     def __init__(self, name: str, price: float, quantity: int) -> None:
         if not name.strip():
             raise ValueError("name must not be empty")
@@ -72,6 +79,7 @@ class Product:
 
 
 def main() -> None:
+    # Демонстрация всех частей лабораторной работы.
     value_at_half = calculate_f(0.5)
     sum_for = with_for()
     sum_while = with_while()
@@ -86,14 +94,17 @@ def main() -> None:
     products[1].restock(5)
     products[2].sell(1)
 
-    print("Laboratory work #1, variant 15")
-    print(f"F(0.5) = {value_at_half:.5f}")
-    print(f"Expected value = {EXPECTED_CHECK_VALUE:.5f}")
-    print(f"Sum with for = {sum_for:.5f}")
-    print(f"Sum with while = {sum_while:.5f}")
-    print(f"Sums are equal: {math.isclose(sum_for, sum_while, rel_tol=1e-12)}")
+    print("Лабораторная работа №1, вариант 15")
+    print(f"Значение F(0.5) = {value_at_half:.5f}")
+    print(f"Контрольное значение = {EXPECTED_CHECK_VALUE:.5f}")
+    print(f"Сумма значений через for = {sum_for:.5f}")
+    print(f"Сумма значений через while = {sum_while:.5f}")
+    print(
+        "Суммы совпадают: "
+        f"{math.isclose(sum_for, sum_while, rel_tol=1e-12)}"
+    )
     print()
-    print("Product demonstration:")
+    print("Демонстрация работы класса Product:")
 
     for product in products:
         print(product.info())
