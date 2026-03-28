@@ -84,6 +84,15 @@ def main() -> None:
     sum_for = with_for()
     sum_while = with_while()
 
+    print("Лабораторная работа №1, вариант 15")
+    print(f"Значение F(0.5) = {value_at_half:.5f}")
+    print(f"Контрольное значение = {EXPECTED_CHECK_VALUE:.5f}")
+    print(f"Сумма значений через for = {sum_for:.5f}")
+    print(f"Сумма значений через while = {sum_while:.5f}")
+    print("Суммы совпадают: " f"{math.isclose(sum_for, sum_while, rel_tol=1e-12)}")
+    print()
+    print("Демонстрация работы класса Product:")
+
     products = [
         Product("Notebook", 120.50, 10),
         Product("Pen", 35.90, 25),
@@ -93,18 +102,6 @@ def main() -> None:
     products[0].sell(3)
     products[1].restock(5)
     products[2].sell(1)
-
-    print("Лабораторная работа №1, вариант 15")
-    print(f"Значение F(0.5) = {value_at_half:.5f}")
-    print(f"Контрольное значение = {EXPECTED_CHECK_VALUE:.5f}")
-    print(f"Сумма значений через for = {sum_for:.5f}")
-    print(f"Сумма значений через while = {sum_while:.5f}")
-    print(
-        "Суммы совпадают: "
-        f"{math.isclose(sum_for, sum_while, rel_tol=1e-12)}"
-    )
-    print()
-    print("Демонстрация работы класса Product:")
 
     for product in products:
         print(product.info())
